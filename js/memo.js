@@ -55,6 +55,30 @@ function readMemoForm() {
   return memo;
 }
 
+// ===== 入力欄の高さ =====
+
+// 書いた量に合わせて、入力欄の高さを変える
+function fitHeight(textarea) {
+  const scrollPosition = window.scrollY;
+  // いったん最初の高さに戻してから、文章全体が入る高さを測る
+  textarea.style.height = "auto";
+  const borderHeight = textarea.offsetHeight - textarea.clientHeight;
+  textarea.style.height = (textarea.scrollHeight + borderHeight) + "px";
+  // 高さを戻したときに画面の位置がずれることがあるので、元の位置に合わせる
+  window.scrollTo(0, scrollPosition);
+}
+
+function fitAllHeights() {
+  memoForm.querySelectorAll("textarea").forEach(fitHeight);
+}
+
+// 画面の幅が変わると折り返しの位置も変わるので、高さを測り直す
+window.addEventListener("resize", function () {
+  if (!document.getElementById("screen-memo").hidden) {
+    fitAllHeights();
+  }
+});
+
 // ===== 自動保存 =====
 
 // 保存の状況を画面に表示する
@@ -97,7 +121,11 @@ function saveMemoNow() {
 
 // 入力があるたびに呼ばれる
 // 前のタイマーを取り消してから数え直すので、入力が止まったときに1回だけ保存される
-memoForm.addEventListener("input", function () {
+memoForm.addEventListener("input", function (event) {
+  if (event.target.tagName === "TEXTAREA") {
+    fitHeight(event.target);
+  }
+
   hasUnsavedChanges = true;
   showMemoStatus("保存中…", false);
   clearTimeout(autoSaveTimer);
@@ -135,6 +163,7 @@ function openMemo(courseId) {
   // 空のメモに保存済みの内容を重ねる（足りない項目があっても空欄になる）
   fillMemoForm(Object.assign(createEmptyMemo(), course.memo));
   showScreen("screen-memo");
+  fitAllHeights(); // 隠れている間は高さを測れないので、表示した後に行う
 }
 
 // 「受講リストに戻る」が押されたとき

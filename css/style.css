@@ -309,6 +309,12 @@ textarea:focus-visible {
   padding: 8px 12px;
 }
 
+/* 高さは memo.js が自動で決める */
+#memo-form textarea {
+  overflow: hidden;
+  resize: none;
+}
+
 .memo-status {
   margin: 0;
   color: var(--color-text-sub);
@@ -464,5 +470,18 @@ details[open] > .summary-heading::after {
 
   .content {
     padding: 20px 16px 40px;
+  }
+
+  /* 横に並ぶボタンを、同じ幅に広げる */
+  .course-buttons .button,
+  .form-buttons .button {
+    flex: 1;
+  }
+
+  /* 1つで1行を使うボタン */
+  .course-buttons .button-primary,
+  .summary-buttons .button,
+  .backup-buttons .button {
+    flex: 1 1 100%;
   }
 }
