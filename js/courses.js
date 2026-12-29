@@ -42,12 +42,12 @@ function createTextElement(tagName, className, text) {
   return element;
 }
 
-// 「編集」「削除」のボタンを1つ作る
+// 講座の枠の下に並べるボタンを1つ作る
 function createCourseButton(text, className, course, onClick) {
   const button = createTextElement("button", className, text);
   button.type = "button";
   // 画面の読み上げ機能でも、どの講座のボタンか分かるようにする
-  button.setAttribute("aria-label", "「" + course.title + "」を" + text);
+  button.setAttribute("aria-label", text + "：" + course.title);
   button.addEventListener("click", function () {
     onClick(course.id);
   });
@@ -81,6 +81,7 @@ function createCourseItem(course) {
   const buttons = document.createElement("div");
   buttons.className = "course-buttons";
   buttons.append(
+    createCourseButton("学びメモを書く", "button button-primary", course, openMemo),
     createCourseButton("編集", "button", course, openEditForm),
     createCourseButton("削除", "button button-danger", course, deleteCourse)
   );
@@ -252,6 +253,3 @@ function deleteCourse(courseId) {
 addCourseButton.addEventListener("click", openAddForm);
 cancelCourseButton.addEventListener("click", closeCourseForm);
 courseForm.addEventListener("submit", handleCourseSubmit);
-
-// ページを開いたときに、一覧を表示する
-renderCourses();

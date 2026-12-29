@@ -253,8 +253,65 @@ textarea:focus-visible {
 
 .course-buttons {
   display: flex;
+  flex-wrap: wrap; /* 幅が足りないときは、ボタンを次の行に送る */
   gap: 12px;
   margin-top: 16px;
+}
+
+/* ===== 学びメモ画面 ===== */
+/* 戻るボタンと保存の状況を、スクロールしても画面の上に残す */
+.memo-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 0;
+  background: var(--color-background);
+}
+
+.memo-bar .button {
+  padding: 8px 12px;
+}
+
+.memo-status {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+.memo-status-error {
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+.screen .memo-course-title {
+  margin: 20px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* 「一番大事だと思ったこと」の3つの欄をまとめる枠 */
+.field-group {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+
+.field-group legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.field-group .field {
+  margin-bottom: 12px;
+}
+
+.field-group label {
+  color: var(--color-text-sub);
+  font-size: 14px;
 }
 
 /* ===== 状態の色 ===== */

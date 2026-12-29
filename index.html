@@ -71,6 +71,85 @@
       <ul id="course-list" class="course-list"></ul>
     </section>
 
+    <!-- 学びメモ画面（受講リストの「学びメモを書く」から開く） -->
+    <section id="screen-memo" class="screen" hidden>
+      <!-- 戻るボタンと保存の状況（スクロールしても画面の上に残る） -->
+      <div class="memo-bar">
+        <button type="button" id="memo-back-button" class="button">← 受講リストに戻る</button>
+        <p id="memo-status" class="memo-status" role="status"></p>
+      </div>
+      <h2 id="memo-course-title" class="memo-course-title"></h2>
+
+      <form id="memo-form">
+        <div class="form">
+          <h3 class="form-title">受講後に書く</h3>
+          <div class="field">
+            <label for="memo-attendedDate">受講日</label>
+            <input type="date" id="memo-attendedDate" name="attendedDate" max="9999-12-31">
+          </div>
+          <fieldset class="field-group">
+            <legend>一番大事だと思ったこと（最大3つ）</legend>
+            <div class="field">
+              <label for="memo-keyPoint1">1つ目</label>
+              <textarea id="memo-keyPoint1" class="key-point" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="memo-keyPoint2">2つ目</label>
+              <textarea id="memo-keyPoint2" class="key-point" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="memo-keyPoint3">3つ目</label>
+              <textarea id="memo-keyPoint3" class="key-point" rows="2"></textarea>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="memo-workChange">仕事に当てはめると変えた方がよさそうなこと</label>
+            <textarea id="memo-workChange" name="workChange" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-tryNow">すぐに試せること</label>
+            <textarea id="memo-tryNow" name="tryNow" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-tryScene">試す場面</label>
+            <textarea id="memo-tryScene" name="tryScene" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-unclear">まだ分からないこと</label>
+            <textarea id="memo-unclear" name="unclear" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-askTo">確認先</label>
+            <textarea id="memo-askTo" name="askTo" rows="2"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-interviewLine">振り返り面談で話す一文</label>
+            <textarea id="memo-interviewLine" name="interviewLine" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="form">
+          <h3 class="form-title">試した後に追記する</h3>
+          <div class="field">
+            <label for="memo-triedDate">実際に試した日</label>
+            <input type="date" id="memo-triedDate" name="triedDate" max="9999-12-31">
+          </div>
+          <div class="field">
+            <label for="memo-whatIDid">やったこと</label>
+            <textarea id="memo-whatIDid" name="whatIDid" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-result">結果・反応</label>
+            <textarea id="memo-result" name="result" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="memo-nextImprovement">次に改善すること</label>
+            <textarea id="memo-nextImprovement" name="nextImprovement" rows="4"></textarea>
+          </div>
+        </div>
+      </form>
+    </section>
+
     <!-- まとめ画面（hidden が付いている間は表示されない） -->
     <section id="screen-summary" class="screen" hidden>
       <h2>まとめ</h2>
@@ -82,6 +161,7 @@
   <!-- 上から順に読み込まれる。storage.js は他のファイルから使うので最初に置く -->
   <script src="js/storage.js"></script>
   <script src="js/courses.js"></script>
+  <script src="js/memo.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
