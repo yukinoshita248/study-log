@@ -103,6 +103,7 @@ function renderCourses() {
     return;
   }
 
+  addCourseButton.disabled = false; // 復元して読み込めるようになったら、また押せるようにする
   data.courses.forEach(function (course) {
     courseList.append(createCourseItem(course));
   });

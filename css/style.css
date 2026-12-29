@@ -259,6 +259,38 @@ textarea:focus-visible {
   margin-top: 16px;
 }
 
+/* ===== データ管理 ===== */
+.backup {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.backup p {
+  margin: 0 0 12px;
+  color: var(--color-text-sub);
+}
+
+.backup-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.backup-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.backup .backup-status {
+  min-height: 1.7em;
+  margin: 8px 0 0;
+}
+
+.backup .backup-status-error {
+  color: var(--color-error);
+}
+
 /* ===== 学びメモ画面 ===== */
 /* 戻るボタンと保存の状況を、スクロールしても画面の上に残す */
 .memo-bar {

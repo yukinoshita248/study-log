@@ -69,6 +69,19 @@
 
       <!-- 講座の一覧（中身は courses.js が作る） -->
       <ul id="course-list" class="course-list"></ul>
+
+      <!-- バックアップ（動きは backup.js に書いてある） -->
+      <div class="backup">
+        <h3 class="backup-title">データ管理</h3>
+        <p>バックアップのため、定期的に書き出してください。</p>
+        <div class="backup-buttons">
+          <button type="button" id="export-button" class="button">JSONを書き出す</button>
+          <button type="button" id="import-button" class="button">JSONを読み込む</button>
+        </div>
+        <!-- ファイルを選ぶ部品（見た目をそろえるため隠し、上のボタンから呼び出す） -->
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <p id="backup-status" class="backup-status" role="status"></p>
+      </div>
     </section>
 
     <!-- 学びメモ画面（受講リストの「学びメモを書く」から開く） -->
@@ -174,6 +187,7 @@
   <script src="js/courses.js"></script>
   <script src="js/memo.js"></script>
   <script src="js/summary.js"></script>
+  <script src="js/backup.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
