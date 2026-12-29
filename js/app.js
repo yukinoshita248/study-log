@@ -23,6 +23,11 @@ function showScreen(screenId) {
     }
   });
 
+  // まとめ画面は、開くたびに最新の内容で作り直す
+  if (screenId === "screen-summary") {
+    renderSummary();
+  }
+
   window.scrollTo(0, 0); // 画面の一番上から表示する
 }
 

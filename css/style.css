@@ -43,6 +43,7 @@ button {
 
 /* キーボードで選んだときに、場所が分かるように枠を付ける */
 button:focus-visible,
+summary:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
@@ -312,6 +313,87 @@ textarea:focus-visible {
 .field-group label {
   color: var(--color-text-sub);
   font-size: 14px;
+}
+
+/* ===== まとめ画面 ===== */
+.summary-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.summary-status {
+  min-height: 1.7em; /* 文字が出ても、下の一覧がずれないようにする */
+  margin: 8px 0 0;
+  color: var(--color-text-sub);
+}
+
+/* 枠の端を押しても開閉するように、余白は中の部品に付ける */
+.summary-item {
+  padding: 0;
+}
+
+/* 押すと詳細が開閉する部分 */
+.summary-heading {
+  padding: 20px;
+  list-style: none; /* 標準の三角マークを消す */
+  cursor: pointer;
+}
+
+.summary-heading::-webkit-details-marker {
+  display: none; /* Safari の三角マークを消す */
+}
+
+.summary-heading .course-title {
+  margin: 0 0 4px;
+}
+
+/* 開閉の案内（閉じているとき） */
+.summary-heading::after {
+  content: "▼ 詳細を見る";
+  display: block;
+  margin-top: 8px;
+  color: var(--color-main);
+}
+
+/* 開閉の案内（開いているとき） */
+details[open] > .summary-heading::after {
+  content: "▲ 閉じる";
+}
+
+.summary-info {
+  display: block;
+  color: var(--color-text-sub);
+}
+
+.summary-no-memo,
+.summary-body {
+  margin: 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* 「この講座をコピー」ボタンと、その結果 */
+.summary-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.summary-copy p {
+  margin: 0;
+  color: var(--color-text-sub);
+}
+
+.summary-body dd {
+  margin-bottom: 16px;
+}
+
+.summary-points {
+  margin: 0;
+  padding-left: 1.5em;
 }
 
 /* ===== 状態の色 ===== */

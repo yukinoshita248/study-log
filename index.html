@@ -153,7 +153,18 @@
     <!-- まとめ画面（hidden が付いている間は表示されない） -->
     <section id="screen-summary" class="screen" hidden>
       <h2>まとめ</h2>
-      <p class="empty-message">完了した講座がまだありません。</p>
+      <div class="summary-buttons">
+        <button type="button" id="copy-markdown-button" class="button">すべてコピー（Markdown）</button>
+        <button type="button" id="download-markdown-button" class="button">すべてダウンロード（Markdown）</button>
+      </div>
+      <!-- コピーやダウンロードの結果を知らせる場所 -->
+      <p id="summary-status" class="summary-status" role="status"></p>
+
+      <p id="summary-message" class="error-message" role="alert" hidden></p>
+      <p id="summary-empty-message" class="empty-message">完了した講座がまだありません。<br>受講リストの「編集」で状態を「完了」にすると、ここに表示されます。</p>
+
+      <!-- 完了した講座の学びメモ（中身は summary.js が作る） -->
+      <ul id="summary-list" class="course-list"></ul>
     </section>
 
   </main>
@@ -162,6 +173,7 @@
   <script src="js/storage.js"></script>
   <script src="js/courses.js"></script>
   <script src="js/memo.js"></script>
+  <script src="js/summary.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
