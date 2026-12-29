@@ -1,0 +1,297 @@
+/* ===== 色の一覧（ここを変えると、アプリ全体の色が変わる） ===== */
+:root {
+  --color-background: #F7F7F5; /* 背景 */
+  --color-surface: #FFFFFF;    /* 白い面（ヘッダーや枠） */
+  --color-text: #1F2933;       /* 文字 */
+  --color-text-sub: #52606D;   /* 補足の文字 */
+  --color-main: #1F4E79;       /* ボタンなどの青 */
+  --color-border: #D5D9DE;     /* 枠線 */
+  --color-input-border: #7B8794; /* 入力欄の枠線 */
+  --color-error: #9B1C1C;      /* エラーの文字 */
+}
+
+/* ===== 全体の基本設定 ===== */
+* {
+  box-sizing: border-box; /* 余白と枠線を、幅の中に含めて計算する */
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  /* 左から順に、端末に入っているフォントが使われる（丸みのあるものを優先） */
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", Meiryo, "Hiragino Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* hidden が付いた部品は、必ず隠す */
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit; /* ボタンや入力欄の文字も、本文と同じ書体と大きさにする */
+}
+
+button {
+  cursor: pointer;
+}
+
+/* キーボードで選んだときに、場所が分かるように枠を付ける */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #7FB2E5;
+  outline-offset: 2px;
+}
+
+/* ===== 画面上部 ===== */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* ===== メニュー ===== */
+.menu {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-button {
+  min-height: 44px; /* 指でも押しやすい高さ */
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-main);
+}
+
+.menu-button:hover {
+  border-color: var(--color-border);
+}
+
+/* 今開いている画面のボタン */
+.menu-button[aria-current="page"] {
+  background: var(--color-main);
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* ===== 画面の中身 ===== */
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.screen h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+/* データがないときの案内 */
+.empty-message {
+  margin: 0;
+  padding: 32px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-sub);
+  text-align: center;
+}
+
+/* ===== ボタン ===== */
+.button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--color-main);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-main);
+}
+
+.button-primary {
+  background: var(--color-main);
+  color: #FFFFFF;
+}
+
+/* 削除など、注意が必要なボタン */
+.button-danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== エラーのお知らせ ===== */
+.error-message {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-error);
+  border-radius: 8px;
+  background: #FDECEC;
+  color: var(--color-error);
+}
+
+/* ===== 入力フォーム ===== */
+.form {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.form-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--color-text);
+}
+
+.field textarea {
+  display: block;
+  resize: vertical; /* 縦方向にだけ、大きさを変えられる */
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* ===== 講座の一覧 ===== */
+.course-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#course-empty-message {
+  margin-top: 16px;
+}
+
+.course-item {
+  margin-bottom: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  overflow-wrap: anywhere; /* 長い文字が枠からはみ出さないように折り返す */
+}
+
+.course-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.course-date {
+  color: var(--color-text-sub);
+}
+
+.course-title {
+  margin: 8px 0 12px;
+  font-size: 18px;
+}
+
+.course-details {
+  margin: 0;
+}
+
+.course-details dt {
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+.course-details dd {
+  margin: 0 0 8px;
+  white-space: pre-wrap; /* 入力した改行を、そのまま表示する */
+}
+
+.course-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ===== 状態の色 ===== */
+.status {
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.status-not-started {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.status-in-progress {
+  background: #FEF3C7;
+  color: #854D0E;
+}
+
+.status-done {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+/* ===== 画面の幅が 600px 以下のとき（スマートフォン） ===== */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column; /* アプリ名とメニューを縦に並べる */
+    align-items: stretch;
+    padding: 12px 16px;
+  }
+
+  .menu-button {
+    flex: 1; /* 2つのボタンを同じ幅で広げる */
+  }
+
+  .content {
+    padding: 20px 16px 40px;
+  }
+}

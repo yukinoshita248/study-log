@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマートフォンの画面幅に合わせて表示する設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Log</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 画面上部：アプリ名とメニュー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="app-title">Study Log</h1>
+      <nav class="menu" aria-label="メニュー">
+        <!-- data-screen には、押したときに表示する画面の id を書く -->
+        <button type="button" class="menu-button" data-screen="screen-courses" aria-current="page">受講リスト</button>
+        <button type="button" class="menu-button" data-screen="screen-summary">まとめ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- 受講リスト画面 -->
+    <section id="screen-courses" class="screen">
+      <h2>受講リスト</h2>
+
+      <button type="button" id="add-course-button" class="button button-primary">＋ 講座を追加</button>
+
+      <!-- エラーなどのお知らせ（必要なときだけ表示する） -->
+      <p id="course-message" class="error-message" role="alert" hidden></p>
+
+      <!-- 講座の入力フォーム（「講座を追加」か「編集」を押すと表示する） -->
+      <form id="course-form" class="form" hidden>
+        <h3 id="course-form-title" class="form-title">講座を追加</h3>
+        <div class="field">
+          <label for="course-title">講座名（必須）</label>
+          <input type="text" id="course-title" name="title" required>
+        </div>
+        <div class="field">
+          <label for="course-want">学びたいこと</label>
+          <textarea id="course-want" name="wantToLearn" rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label for="course-date">受講予定日</label>
+          <input type="date" id="course-date" name="plannedDate" max="9999-12-31">
+        </div>
+        <div class="field">
+          <label for="course-status">状態</label>
+          <select id="course-status" name="status">
+            <option value="未受講">未受講</option>
+            <option value="受講中">受講中</option>
+            <option value="完了">完了</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="course-goal">目標とのつながり</label>
+          <input type="text" id="course-goal" name="goal">
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="button button-primary">保存</button>
+          <button type="button" id="cancel-course-button" class="button">キャンセル</button>
+        </div>
+      </form>
+
+      <p id="course-empty-message" class="empty-message">まだ講座がありません。<br>「講座を追加」から登録してください。</p>
+
+      <!-- 講座の一覧（中身は courses.js が作る） -->
+      <ul id="course-list" class="course-list"></ul>
+    </section>
+
+    <!-- まとめ画面（hidden が付いている間は表示されない） -->
+    <section id="screen-summary" class="screen" hidden>
+      <h2>まとめ</h2>
+      <p class="empty-message">完了した講座がまだありません。</p>
+    </section>
+
+  </main>
+
+  <!-- 上から順に読み込まれる。storage.js は他のファイルから使うので最初に置く -->
+  <script src="js/storage.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
