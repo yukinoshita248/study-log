@@ -1,0 +1,9 @@
+# Macが自動で作るファイル
+.DS_Store
+
+# バックアップ用JSON
+*.json
+
+# 書き出した学びメモ（README.mdだけは登録する）
+*.md
+!README.md
